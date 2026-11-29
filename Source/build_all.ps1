@@ -63,8 +63,13 @@ function Output-ROMS() {
         New-Item -Path ($LstPath) -ItemType Directory
     }
     $LstArchive = ($LstPath + "\\" + $LstArchive)
-        
-    Build-Files $LanguageCode
+
+    #delete intermdiate output files before building each package.
+    remove-Item -Path ".\exp" -Recurse -Force -ErrorAction Ignore
+    remove-Item -Path ".\lst" -Recurse -Force -ErrorAction Ignore
+    remove-Item -Path ".\obj" -Recurse -Force -ErrorAction Ignore
+    remove-Item -Path ".\sym" -Recurse -Force -ErrorAction Ignore
+
 	Build-Files $LanguageCode
 	
 	$MazeCollectionName = (Select-String -Path 'lst/auxpgm_6.lst' 'MAZECOLLECTION\: ([\S ]*)$' -AllMatches).Matches.Groups[1].Value
@@ -94,42 +99,11 @@ function Output-ROMS() {
 	
 }
 
-#function Build-File() {
-#	param([string]$filename)
-#	
-#	$Command = ".\tasmx.exe -65 -g3 -c -fff -s -e -ll -y -wmhtext.tab " + $filename + ".asm .\obj\" + $filename + ".obj .\lst\" + $filename + ".lst .\exp\" + $filename + ".exp .\sym\" + $filename + ".sym"
-#	return Invoke-Expression $Command
-#}
-
-
 function Build-Files() {
     param([string]$LanguageCode)
-#	$ReturnValue = Build-File "auxpgm_0"
-#	if ($ReturnValue -match "Number of errors = 0") {
-#		"NO ERRORS"
-#	}
-#	else {
-#		"THERE WERE ERRORS"
-#	}
-	Start-Process -WindowStyle Hidden -Wait -FilePath tasmx.exe -ArgumentList "-65 -g3 -c -fff -s -e -ll -y -wmhtext.tab auxpgm_0.asm .\obj\auxpgm_0.obj .\lst\auxpgm_0.lst .\exp\auxpgm_0.exp .\sym\auxpgm_0.sym"
-	Start-Process -WindowStyle Hidden -Wait -FilePath tasmx.exe -ArgumentList "-65 -g3 -c -fff -s -e -ll -y -wmhtext.tab auxpgm_1.asm .\obj\auxpgm_1.obj .\lst\auxpgm_1.lst .\exp\auxpgm_1.exp .\sym\auxpgm_1.sym"
-	Start-Process -WindowStyle Hidden -Wait -FilePath tasmx.exe -ArgumentList "-65 -g3 -c -fff -s -e -ll -y -wmhtext.tab auxpgm_2.asm .\obj\auxpgm_2.obj .\lst\auxpgm_2.lst .\exp\auxpgm_2.exp .\sym\auxpgm_2.sym"
-	Start-Process -WindowStyle Hidden -Wait -FilePath tasmx.exe -ArgumentList "-65 -g3 -c -fff -s -e -ll -y -wmhtext.tab auxpgm_3.asm .\obj\auxpgm_3.obj .\lst\auxpgm_3.lst .\exp\auxpgm_3.exp .\sym\auxpgm_3.sym"
-	Start-Process -WindowStyle Hidden -Wait -FilePath tasmx.exe -ArgumentList "-65 -g3 -c -fff -s -e -ll -y -wmhtext.tab auxpgm_4.asm .\obj\auxpgm_4.obj .\lst\auxpgm_4.lst .\exp\auxpgm_4.exp .\sym\auxpgm_4.sym"
-	Start-Process -WindowStyle Hidden -Wait -FilePath tasmx.exe -ArgumentList "-65 -g3 -c -fff -s -e -ll -y -wmhtext.tab auxpgm_5.asm .\obj\auxpgm_5.obj .\lst\auxpgm_5.lst .\exp\auxpgm_5.exp .\sym\auxpgm_5.sym" 
-	Start-Process -WindowStyle Hidden -Wait -FilePath tasmx.exe -ArgumentList "-65 -g3 -c -fff -s -e -ll -y -wmhtext.tab auxpgm_6.asm .\obj\auxpgm_6.obj .\lst\auxpgm_6.lst .\exp\auxpgm_6.exp .\sym\auxpgm_6.sym"
-	Start-Process -WindowStyle Hidden -Wait -FilePath tasmx.exe -ArgumentList "-65 -g3 -c -fff -s -e -ll -y -wmhtext.tab auxpgm_7.asm .\obj\auxpgm_7.obj .\lst\auxpgm_7.lst .\exp\auxpgm_7.exp .\sym\auxpgm_7.sym" 
-	Start-Process -WindowStyle Hidden -Wait -FilePath tasmx.exe -ArgumentList "-65 -g3 -c -fff -s -e -ll -y -wmhtext.tab mh_vrom.asm .\obj\mh_vrom.obj .\lst\mh_vrom.lst .\exp\mh_vrom.exp .\sym\mh_vrom.sym"
-	Start-Process -WindowStyle Hidden -Wait -FilePath tasmx.exe -ArgumentList "-65 -g3 -c -fff -s -e -ll -y -wmhtext.tab mh_vrom0.asm .\obj\mh_vrom0.obj .\lst\mh_vrom0.lst .\exp\mh_vrom0.exp .\sym\mh_vrom0.sym" 
-	Start-Process -WindowStyle Hidden -Wait -FilePath tasmx.exe -ArgumentList "-65 -g3 -c -fff -s -e -ll -y -wmhtext.tab mh_vrom1.asm .\obj\mh_vrom1.obj .\lst\mh_vrom1.lst .\exp\mh_vrom1.exp .\sym\mh_vrom1.sym"
-	Start-Process -WindowStyle Hidden -Wait -FilePath tasmx.exe -ArgumentList "-65 -g3 -c -fff -s -e -ll -y -wmhtext.tab mh_vrom2.asm .\obj\mh_vrom2.obj .\lst\mh_vrom2.lst .\exp\mh_vrom2.exp .\sym\mh_vrom2.sym"
-	Start-Process -WindowStyle Hidden -Wait -FilePath tasmx.exe -ArgumentList "-65 -g3 -c -fff -s -e -ll -y -wmhtext.tab mh_vrom3.asm .\obj\mh_vrom3.obj .\lst\mh_vrom3.lst .\exp\mh_vrom3.exp .\sym\mh_vrom3.sym"
-	Start-Process -WindowStyle Hidden -Wait -FilePath tasmx.exe -ArgumentList "-65 -g3 -c -fff -s -e -ll -y -wmhtext.tab mh_gamma.asm .\obj\mh_gamma.obj .\lst\mh_gamma.lst .\exp\mh_gamma.exp .\sym\mh_gamma.sym"
-	Start-Process -WindowStyle Hidden -Wait -FilePath tasmx.exe -ArgumentList "-65 -g3 -c -fff -s -e -ll -y -wmhtext.tab mh_alpha.asm .\obj\mh_alpha.obj .\lst\mh_alpha.lst .\exp\mh_alpha.exp .\sym\mh_alpha.sym"
-	#Start-Process -WindowStyle Hidden -Wait -FilePath tasmx.exe -ArgumentList "-65 -g3 -c -q mhavocpe.asm .\obj\mhavocpe.obj .\lst\mhavocpe.lst .\exp\mhavocpe.exp"
-	#Start-Process -FilePath tasmx.exe -ArgumentList "-65 -g3 -c -fff -s -e -ll -y mh_beta.asm .\obj\mh_beta.obj .\lst\mh_beta.lst .\exp\mh_beta.exp .\sym\mh_beta.sym 
 
-    #$LanguageCode
+    # 3 passes on the entire file set to build
+    Compile-All 3
 
 	$FileNamePrefix =  ("rom\" + $FilePrefix)   
     If ($LanguageCode -ne 'en') { $FileNamePrefix = ($FileNamePrefix + $LanguageCode)}
@@ -157,6 +131,73 @@ function Build-Files() {
     }
 }
 
+function Compile-All()
+{
+param([int]$numberCompilerPasses)
+
+    $stdErrFile = [System.IO.Path]::GetTempFileName()
+
+    try {
+
+        for ($i = 1; $i -le $numberCompilerPasses; $i++) {
+
+            Clear-Content -Path $stdErrFile
+            [bool]$checkErrors = ($i -eq $numberCompilerPasses)
+
+            Compile-File "mh_beta" $checkErrors
+            Compile-File "auxpgm_0" $checkErrors
+            Compile-File "auxpgm_1" $checkErrors
+            Compile-File "auxpgm_2" $checkErrors
+            Compile-File "auxpgm_3" $checkErrors
+            Compile-File "auxpgm_4" $checkErrors
+            Compile-File "auxpgm_5" $checkErrors
+            Compile-File "auxpgm_6" $checkErrors
+            Compile-File "auxpgm_7" $checkErrors
+            Compile-File "mh_vrom" $checkErrors
+            Compile-File "mh_vrom0" $checkErrors
+            Compile-File "mh_vrom1" $checkErrors
+            Compile-File "mh_vrom2" $checkErrors
+            Compile-File "mh_vrom3" $checkErrors
+            Compile-File "mh_gamma" $checkErrors
+            Compile-File "mh_alpha" $checkErrors
+        }
+    }
+    finally {
+        # Clean up the temp file
+        if (Test-Path $stdErrFile) { Remove-Item $stdErrFile -Force }
+    }
+}
+
+function Compile-File()
+{
+param([string]$sourceFile, [bool]$checkErrors)
+
+    $stdErrFile = [System.IO.Path]::GetTempFileName()
+
+    try {
+
+        # Apparently TASM.exe only outputs to stdout regardless of status.
+        $process = Start-Process -FilePath "tasmx.exe" `
+                    -ArgumentList "-65 -g3 -c -fff -s -e -ll -y -wmhtext.tab $sourceFile.asm .\obj\$sourceFile.obj .\lst\$sourceFile.lst .\exp\$sourceFile.exp .\sym\$sourceFile.sym" `
+                    -RedirectStandardOutput $stdErrFile `
+                    -Wait -PassThru -WindowStyle Hidden -ErrorAction Stop
+
+        $compileOutput = Get-Content -Path $stdErrFile -Raw
+
+        #$compileOutput -split "`r?`n" | Select-String -Pattern "Error" -SimpleMatch
+
+        # Search stdout for the Error phrase. This seems to be the best option given TASM always returns 0 and on stdout
+        if ($checkErrors -and ($process.ExitCode -ne 0 -or $compileOutput.IndexOf("ERROR:", [System.StringComparison]::OrdinalIgnoreCase) -ge 0)) {
+            Write-Error "Process failed (File ($sourceFile) Exit Code $($process.ExitCode)):`n$compileOutput"
+            exit 1
+        }
+    }
+    catch {
+        Write-Error "Launch failure: $($_.Exception.Message)"
+        exit 1
+    }
+}
+
 #**********************************
 #MAIN SCRIPT STARTS HERE
 #**********************************
@@ -166,12 +207,6 @@ $OutputPath = ($FolderPath + $MajorVersion + "." + $MinorVersion)
 if (![System.IO.Directory]::Exists($OutputPath)) {
 	New-Item -Path ($OutputPath) -ItemType Directory
 }
-
-#delete intermdiate output files before building.
-remove-Item -Path ".\exp" -Recurse -Force -ErrorAction Ignore
-remove-Item -Path ".\lst" -Recurse -Force -ErrorAction Ignore
-remove-Item -Path ".\obj" -Recurse -Force -ErrorAction Ignore
-remove-Item -Path ".\sym" -Recurse -Force -ErrorAction Ignore
 
 Build-Edition $OutputPath 'en' $MajorVersion $MinorVersion
 Build-Edition $OutputPath 'de' $MajorVersion $MinorVersion

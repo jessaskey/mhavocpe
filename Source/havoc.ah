@@ -4,7 +4,7 @@
 ;* This will tag each ROM with a version number for identification purposes
 ;******************************************************************************
 MAJOR_VERSION = $1
-MINOR_VERSION = $03
+MINOR_VERSION = $04
 
 ;******************************************************************************
 ; LANGUAGE - we can build multiple languages now!
